@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio conversation</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000}iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe id="conversation" src="demo-messenger.html" title="Interactive conversation with Jack Appleton"></iframe>
+<script>
+(function(){
+  var frame=document.getElementById('conversation');
+  var pathLabel='Bots and Virtual Banker Tools';
+  var pathChoice={t:pathLabel,to:'p4'};
+
+  function enhanceMessages(doc){
+    var log=doc.querySelector('.log');
+    if(!log)return;
+    function enhance(){
+      log.querySelectorAll('.msg.bot').forEach(function(message){
+        if(message.dataset.mediaEnhanced)return;
+        var text=message.textContent||'';
+        var asset=null,kind=null;
+        if(text==='[[MEDIA:holding]]'){
+          asset='Interaction%20Holding%20queue%20message.jpg';kind='image';
+        }else if(text==='[[MEDIA:emergency]]'){
+          asset='Enhanced%20emergency%20messaging.MP4';kind='video';
+        }else if(text==='[[MEDIA:travel]]'){
+          asset='Travel%20Notification%20Tool.mov';kind='video';
+        }else if(text==='[[MEDIA:knowledge]]'){
+          asset='Knowledge%20placeholder.MP4';kind='video';
+        }
+        if(asset){
+          message.dataset.mediaEnhanced='true';
+          message.replaceChildren();
+          if(kind==='image'){
+            var image=doc.createElement('img');image.src=asset;image.alt='Interaction Holding queue message';
+            image.style.cssText='display:block;width:100%;height:auto;border-radius:10px';message.appendChild(image);
+          }else{
+            var video=doc.createElement('video');video.src=asset;video.controls=true;video.playsInline=true;
+            video.style.cssText='display:block;width:100%;height:auto;border-radius:10px';message.appendChild(video);
+          }
+        }else if(text==='[[ITALIC:video not final]]'){
+          message.dataset.mediaEnhanced='true';message.replaceChildren();
+          var italic=doc.createElement('em');italic.textContent='video not final';message.appendChild(italic);
+        }
+      });
+    }
+    enhance();
+    new MutationObserver(enhance).observe(log,{childList:true,subtree:true});
+  }
+
+  frame.addEventListener('load',function(){
+    var win=frame.contentWindow;
+    if(!win||!win.nodes||!win.PATHS)return;
+    var nodes=win.nodes;
+    function quickReply(){return{t:pathLabel,to:'p4'}}
+    nodes.start.replies=function(){return win.PATHS.concat([quickReply()])};
+    nodes.p1b.replies=[{t:'What am I working on right now?',to:'p1c'},quickReply()];
+    win.remaining=function(visited){
+      var available=win.PATHS.filter(function(path){return !visited[path.to]});
+      return available.length?available:[{t:'Build a Virtual Curator',to:'start'},quickReply()];
+    };
+    nodes.p4={
+      bot:['Select the Bot or Virtual Banker tool that you’d like to explore:'],
+      replies:[
+        {t:'Holding Interaction Tool',to:'p4a'},
+        {t:'Enhanced Emergency Messaging',to:'p4b'},
+        {t:'Travel Notification Tool',to:'p4c'},
+        {t:'Knowledge',to:'p4d'}
+      ]
+    };
+    nodes.p4a={
+      bot:[
+        '[[MEDIA:holding]]',
+        'This was the first bot flow that the Virtual Curator assisted with, helping to build a solution that better fit the requirements of the business than the initial solution.',
+        'Upon review of customer transcripts, it was identified that there were challenges in facilitating first point resolution, in part due to response rates by customers. The resulting interactions were promptly disconnected per then-current handling procedures, leaving the interaction unfinished, and the customer needing to re-navigate the bot.',
+        'Prior to the Virtual Curator, I had created a solution that gave customers an opportunity to rejoin the queue. However, as we wanted to avoid customers becoming stuck in chat queues after-hours, the bot only held onto the interaction for ten minutes before itself disconnecting the interaction.',
+        'It mitigated the original problem, but didn’t resolve it.',
+        'With the assistance of the Virtual Curator, I was able to apply time logic to the bot, providing customers with a two hour window to return to the chat during the majority of business hours — with customers being transferred in during the channel’s final hours being granted an extension until the following business day.',
+        'As the bot expanded with every deployment, a conversation’s continuity became increasingly important, as did ensuring the behaviours of the virtual agents worked to support the human ones.'
+      ],replies:win.remaining
+    };
+    nodes.p4b={
+      bot:[
+        '[[MEDIA:emergency]]',
+        'Not every team was ready to join the chat just yet. To make their transition as painless as possible, I set up Emergency Messaging that appears like any other arm of the bot — rather than an abrupt out-of-office message.',
+        'When the team is ready to take chats, all that’s left to do is simply deactivate the associated Emergency Mode.',
+        'This update also took advantage of the key technical learnings from the Holding Interaction Tool.',
+        'In previous years, with the passing of Daylight Savings Time, the bot would require manual changes to its script, often leading to the occasional missed message.',
+        'Following a larger end-to-end update of the channel’s bots, which combined all three separate flows for each brand’s distinct persona into a single flow, we also added a simple decision block that asked whether it was Daylight Savings and routed to the correct messaging accordingly.'
+      ],replies:win.remaining
+    };
+    nodes.p4c={
+      bot:[
+        '[[MEDIA:travel]]',
+        'This was the very first bot that I built for the Digital Bank channel. Created upon the discovery that travel notifications accounted for the channel’s largest single enquiry, it’s both my most simple bot and one of my most effective.',
+        'In fact, its simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations.'
+      ],replies:win.remaining
+    };
+    nodes.p4d={
+      bot:[
+        '[[MEDIA:knowledge]]',
+        '[[ITALIC:video not final]]',
+        'Knowledge, provided by Agentic Agents, is close enough to touch (and even demonstrate); however, in the interim, we’ve created deterministic articles that provide clear instructions on common enquiries identified by our data insights, without which, more than half of a single article’s audience could have instead joined a queue.'
+      ],replies:win.remaining
+    };
+    enhanceMessages(frame.contentDocument);
+  });
+})();
+</script>
+</body>
+</html>
