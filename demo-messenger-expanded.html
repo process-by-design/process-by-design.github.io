@@ -14,7 +14,6 @@
 (function(){
   var frame=document.getElementById('conversation');
   var pathLabel='Bots and Virtual Banker Tools';
-  var pathChoice={t:pathLabel,to:'p4'};
 
   function enhanceMessages(doc){
     var log=doc.querySelector('.log');
@@ -46,6 +45,10 @@
         }else if(text==='[[ITALIC:video not final]]'){
           message.dataset.mediaEnhanced='true';message.replaceChildren();
           var italic=doc.createElement('em');italic.textContent='video not final';message.appendChild(italic);
+        }else if(text.indexOf('[[SECTION:')===0&&text.slice(-2)===']]'){
+          message.dataset.mediaEnhanced='true';
+          message.style.cssText='max-width:100%;padding:4px 2px 0;background:transparent;font-weight:700;color:#fff';
+          message.textContent=text.slice(10,-2);
         }
       });
     }
@@ -78,34 +81,37 @@
         '[[MEDIA:holding]]',
         'This was the first bot flow that the Virtual Curator assisted with, helping to build a solution that better fit the requirements of the business than the initial solution.',
         'Upon review of customer transcripts, it was identified that there were challenges in facilitating first point resolution, in part due to response rates by customers. The resulting interactions were promptly disconnected per then-current handling procedures, leaving the interaction unfinished, and the customer needing to re-navigate the bot.',
+        '[[SECTION:The original design]]',
         'Prior to the Virtual Curator, I had created a solution that gave customers an opportunity to rejoin the queue. However, as we wanted to avoid customers becoming stuck in chat queues after-hours, the bot only held onto the interaction for ten minutes before itself disconnecting the interaction.',
         'It mitigated the original problem, but didn’t resolve it.',
-        'With the assistance of the Virtual Curator, I was able to apply time logic to the bot, providing customers with a two hour window to return to the chat during the majority of business hours — with customers being transferred in during the channel’s final hours being granted an extension until the following business day.',
-        'As the bot expanded with every deployment, a conversation’s continuity became increasingly important, as did ensuring the behaviours of the virtual agents worked to support the human ones.'
+        '[[SECTION:How my Virtual Curator helped]]',
+        'With the assistance of my Virtual Curator, I was able to apply time logic to the bot, providing customers with a two hour window to return to the chat during the majority of business hours - with customers being transferred in during the channel’s final hours being granted an extension until the following business day.',
+        'As the bot expanded with every deployment, a conversation’s continuity became increasingly important, as did ensuring the behaviours of the virtual agents, worked to support the human ones.'
       ],replies:win.remaining
     };
     nodes.p4b={
       bot:[
         '[[MEDIA:emergency]]',
-        'Not every team was ready to join the chat just yet. To make their transition as painless as possible, I set up Emergency Messaging that appears like any other arm of the bot — rather than an abrupt out-of-office message.',
-        'When the team is ready to take chats, all that’s left to do is simply deactivate the associated Emergency Mode.',
+        'Not every team was ready to join the chat just yet, however, to make their transition as painless as possible, I set up Emergency Messaging that appears like any other other arm of the bot - rather than an abrupt out of office message.',
+        'When the team is ready to take chats, all that’s left to do is to simply deactivate the associated Emergency Mode.',
+        '[[SECTION:Transferring key learnings]]',
         'This update also took advantage of the key technical learnings from the Holding Interaction Tool.',
         'In previous years, with the passing of Daylight Savings Time, the bot would require manual changes to its script, often leading to the occasional missed message.',
-        'Following a larger end-to-end update of the channel’s bots, which combined all three separate flows for each brand’s distinct persona into a single flow, we also added a simple decision block that asked whether it was Daylight Savings and routed to the correct messaging accordingly.'
+        'Following a larger update of the channel’s bots end-to-end, which combined the all three seperate flows for each brand’s distinct persona - into a single flow, we also added a simple decision block that asked whether it was Daylight Savings, and routed to the correct messaging accordingly.'
       ],replies:win.remaining
     };
     nodes.p4c={
       bot:[
         '[[MEDIA:travel]]',
         'This was the very first bot that I built for the Digital Bank channel. Created upon the discovery that travel notifications accounted for the channel’s largest single enquiry, it’s both my most simple bot and one of my most effective.',
-        'In fact, its simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations.'
+        'In fact, it’s simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations.'
       ],replies:win.remaining
     };
     nodes.p4d={
       bot:[
         '[[MEDIA:knowledge]]',
         '[[ITALIC:video not final]]',
-        'Knowledge, provided by Agentic Agents, is close enough to touch (and even demonstrate); however, in the interim, we’ve created deterministic articles that provide clear instructions on common enquiries identified by our data insights, without which, more than half of a single article’s audience could have instead joined a queue.'
+        'Knowledge, provided by Agentic Agents is close enough to touch (and even demonstrate); however, in the interim, we’ve created deterministic articles that provide clear instructions on common enquiries identified by our data insights, without of which, more than half of a single article’s audience could have instead joined a queue.'
       ],replies:win.remaining
     };
     enhanceMessages(frame.contentDocument);
