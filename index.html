@@ -48,10 +48,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* HOME */
 .home{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;min-height:100%;align-items:end}
-.yr{font-style:italic;font-size:13px}
+.yr{font-style:italic;font-size:39px;line-height:1.1}
 .name{font:400 clamp(160px,44vh,480px)/.78 var(--disp);letter-spacing:.01em}
 .name b{font-weight:400;position:relative;z-index:2;display:block}
-.name i{font-style:normal;display:block;font-size:.52em;color:var(--grey);position:relative;z-index:1;margin-top:var(--gap,.5em)}
+.name i{font-style:normal;display:block;font-size:.52em;color:var(--grey);position:relative;z-index:1;margin-top:var(--gap,.3em)}
 .side p{max-width:44ch;margin-bottom:18px}
 .side .big{font:500 clamp(20px,2.4vw,30px)/1.2 var(--body);letter-spacing:-.01em}
 .pill{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;margin:0 8px 8px 0;transition:.2s}
@@ -75,6 +75,12 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
 .slot{grid-column:1/-1;aspect-ratio:16/9;max-height:46vh;width:100%;border:1.5px dashed rgba(128,128,128,.7);display:grid;place-items:center;text-align:center;padding:20px;font-size:13px;opacity:.8}
 .next{display:inline-block;margin-top:24px;text-decoration:underline}
 
+.tools{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:5vh 4vw}
+.tools article{border-top:1px solid rgba(128,128,128,.5);padding-top:14px}
+.tools h3{font:400 clamp(40px,6vh,64px)/1 var(--disp);margin-bottom:12px}
+.tools h4{font-weight:700;margin:14px 0 2px}
+.tools p{margin-bottom:10px;max-width:62ch}
+.tools img,.tools video{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:10px;margin-bottom:12px;background:rgba(128,128,128,.15)}
 /* INFO + CONTACT */
 .info{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
 .info h3,.contact h3{font-weight:700;margin:0 0 6px}
@@ -90,7 +96,7 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
   body{overflow:auto}.bar{padding:0 14px}.bar nav,.bar .r{gap:14px}.bar .r .x{display:none}
   .panel:not(.active){display:none}.panel.active{flex:1;overflow:auto}.spine{display:none}
   .inner{position:relative;width:auto;height:auto;opacity:1;padding:28px 18px}
-  .home,.case,.info{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .y{text-align:left}
+  .home,.case,.info,.tools{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .y{text-align:left}
   .name{font-size:42vw}
 }
 @media(prefers-reduced-motion:reduce){.panel,.inner,.spine{transition:none!important}}
@@ -117,13 +123,13 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
     <button class="spine" data-go="home"><span>Jack Appleton</span></button>
     <div class="inner"><div class="home">
       <div>
-        <p class="yr">2026</p>
+        
         <h1 class="name"><b>JACK</b><i>APPLETON</i></h1>
       </div>
       <div class="side">
-        <p class="big">Digital Curator in Melbourne. I design bots and the customer experiences around them, and build the governance that gets them safely live.</p>
-        <p>With a decade spent close to customers, I find creative, low-cost solutions that improve the experience today, whilst preparing heavily regulated industries for future technical horizons.</p><!-- EDIT -->
-        <a class="pill" href="#work">Progress by design</a><a class="pill" href="#work">See my work</a>
+        <p class="big">Digital Curator for BOQ Group.<br>Melbourne</p>
+        
+        <a class="pill" href="#work">See my work</a>
       </div>
     </div></div>
   </section>
@@ -147,8 +153,9 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
     <div class="inner"><div class="info">
       <div>
         <h2 class="t">About</h2>
-        <p>I’m currently a Digital Curator at an Australian bank, where I build and design the bots and customer experiences that help people reach the right support, whilst also preparing the business for future technical horizons.</p>
-        <!-- EDIT: keep anonymous; the bank is never named -->
+        <p>I’m a Digital Curator at BOQ Group, where I’ve helped build the bank’s bot channel from the ground up. I design the bots and customer experiences that help people reach the right support, whilst preparing the business for future technical horizons.</p>
+        <p>It began with a simple FAQ pilot in 2024 and a messaging channel that was effectively a blank slate. Since then I’ve introduced triage bots, along with a suite of Virtual Banker tools that capture travel notifications and transaction disputes, reducing banker effort.</p>
+        
       </div>
       <div>
         <section><h3>Experience</h3><ul>
@@ -180,7 +187,13 @@ var CASES={
  faq:{t:"The FAQ pilot",tag:"First chatbot, 2024",b:"One savings product page had complex bonus interest criteria, and it was sending a steady flow of enquiries to the contact centre.",m:"An FAQ web messenger on that page: my first venture into chatbots, covering message flows, bot flows, knowledge and analytics.",h:"I chose the page with the clearest pain, kept the pilot small, and learned the platform alongside specialist developers.",r:"A working pilot that grew into triage bots, travel notification and transaction dispute tools. Knowledge now contains almost half of all interactions without a banker.",s:"Evidence slot: pilot screenshot or one strong number"},
  "open-messaging":{t:"Navigating Open Messaging",tag:"A blank-slate channel",b:"Every customer who reached the channel went straight to a banker, which produced countless blank interactions and wasted banker effort.",m:"Short triage conversations, plus quick replies that lock the keyboard, built from scratch because the channel had no such features.",h:"I partnered with the mobile app team behind the middleware, and together we resolved the technical issues and stabilised the channel.",r:"With no free text during triage, nothing is missed. Genuine enquiries, such as hardship or complaints, reach the right support, which also reduces regulatory risk.",s:"Evidence slot: locked-keyboard quick reply mock-up"},
  governance:{t:"Embedding good governance",tag:"Risk and compliance",b:"In a regulated bank, every release has to prove it is safe, and each one risked starting from scratch.",m:"A documented trail: build documents, testing evidence, records of every risk and compliance conversation, and their own criteria.",h:"I built relationships with risk and compliance, applied their feedback, and made sure they knew the bot flows well enough to make informed calls.",r:"Enough releases that each change now qualifies as a standard change, so I can run simultaneous releases without starting again.",s:"Evidence slot: release milestones view"},
- "virtual-curator":{t:"The Virtual Curator",tag:"AI that does the grunt work",b:"Test cases, scripts and specs made up most of my time, and key knowledge sat with too few people.",m:"A dedicated AI agent built inside the business’s limited AI tools and grounded in internal documentation and risk criteria.",h:"Every decision that shapes a bot’s design still goes through me. The Virtual Curator advises and checks, and I implement.",r:"It writes test cases, amends bot scripts, keeps specs from one conversation to the next and flags conflicts with risk documentation. The decisions stay human.",s:"Evidence slot: flow diagram or demo clip"}
+ "virtual-curator":{t:"The Virtual Curator",tag:"AI that does the grunt work",b:"Test cases, scripts and specs made up most of my time, and key knowledge sat with too few people.",m:"A dedicated AI agent built inside the business’s limited AI tools and grounded in internal documentation and risk criteria.",h:"Every decision that shapes a bot’s design still goes through me. The Virtual Curator advises and checks, and I implement.",r:"It writes test cases, amends bot scripts, keeps specs from one conversation to the next and flags conflicts with risk documentation. The decisions stay human.",s:"Evidence slot: flow diagram or demo clip"},
+ bots:{t:"Bots and Virtual Banker tools",tag:"Four tools, each solving a specific problem",b:"Four bot and Virtual Banker tools, each built around a specific problem.",tools:[
+  {n:"Holding Interaction Tool",img:"Interaction%20Holding%20queue%20message.jpg",p:["This was the first bot flow that the Virtual Curator assisted with, helping to build a solution that better fit the requirements of the business than the initial solution.","Upon review of customer transcripts, it was identified that there were challenges in facilitating first point resolution, in part due to response rates by customers. The resulting interactions were promptly disconnected per then-current handling procedures, leaving the interaction unfinished, and the customer needing to re-navigate the bot.","#The original design","Prior to the Virtual Curator, I had created a solution that gave customers an opportunity to rejoin the queue. However, as we wanted to avoid customers becoming stuck in chat queues after-hours, the bot only held onto the interaction for ten minutes before itself disconnecting the interaction.","It mitigated the original problem, but didn’t resolve it.","#How my Virtual Curator helped","With the assistance of my Virtual Curator, I was able to apply time logic to the bot, providing customers with a two hour window to return to the chat during the majority of business hours - with customers being transferred in during the channel’s final hours being granted an extension until the following business day.","As the bot expanded with every deployment, a conversation’s continuity became increasingly important, as did ensuring the behaviours of the virtual agents worked to support the human ones."]},
+  {n:"Enhanced Emergency Messaging",vid:"Enhanced%20emergency%20messaging.MP4",p:["Not every team was ready to join the chat just yet, however, to make their transition as painless as possible, I set up Emergency Messaging that appears like any other arm of the bot - rather than an abrupt out of office message.","When the team is ready to take chats, all that’s left to do is to simply deactivate the associated Emergency Mode.","#Transferring key learnings","This update also took advantage of the key technical learnings from the Holding Interaction Tool.","In previous years, with the passing of Daylight Savings Time, the bot would require manual changes to its script, often leading to the occasional missed message.","Following a larger update of the channel’s bots end-to-end, which combined all three separate flows for each brand’s distinct persona - into a single flow, we also added a simple decision block that asked whether it was Daylight Savings, and routed to the correct messaging accordingly."]},
+  {n:"Travel Notification Tool",vid:"Travel%20Notification%20Tool.mov",p:["This was the very first bot that I built for the Digital Bank channel. Created upon the discovery that travel notifications accounted for the channel’s largest single enquiry, it’s both my most simple bot and one of my most effective.","In fact, its simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations."]},
+  {n:"Knowledge",vid:"Knowledge%20placeholder.MP4",note:"video not final",p:["Knowledge, provided by Agentic Agents is close enough to touch (and even demonstrate); however, in the interim, we’ve created deterministic articles that provide clear instructions on common enquiries identified by our data insights, without which, more than half of a single article’s audience could have instead joined a queue."]}
+ ]}
 };
 var KEYS=Object.keys(CASES),ORDER=["home","work","case","info","contact"],caseKey=null;
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
@@ -188,11 +201,14 @@ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[
 $("#rows").innerHTML=KEYS.map(function(k){var c=CASES[k];
   return '<a class="row" href="#'+k+'"><span class="n">'+c.t+'</span><span class="d">'+c.b.split(".")[0]+'.<small>'+c.tag+'</small></span><span class="y">Open</span></a>'}).join("");
 
+function tools(c){return '<div class="tools">'+c.tools.map(function(t){
+  var m=t.img?'<img src="'+t.img+'" alt="'+t.n+'">':t.vid?'<video src="'+t.vid+'" controls playsinline preload="metadata"></video>':'';
+  return '<article><h3>'+t.n+'</h3>'+m+t.p.map(function(x){return x.charAt(0)==='#'?'<h4>'+x.slice(1)+'</h4>':'<p>'+x+'</p>'}).join('')+(t.note?'<p><em>'+t.note+'</em></p>':'')+'</article>'}).join('')+'</div>'}
 function renderCase(k){var c=CASES[k],n=KEYS[(KEYS.indexOf(k)+1)%KEYS.length];
   $("#cs").textContent=c.t;
   $("#ci").innerHTML='<div class="case"><div><h2 class="t">'+c.t+'</h2><p>'+c.tag+'</p><a class="next" href="#'+n+'">Next: '+CASES[n].t+'</a></div>'+
-  '<dl><div><dt>The blocker</dt><dd>'+c.b+'</dd></div><div><dt>What I built</dt><dd>'+c.m+'</dd></div><div><dt>How I got it live</dt><dd>'+c.h+'</dd></div><div><dt>The result</dt><dd>'+c.r+'</dd></div></dl>'+
-  '<div class="slot">'+c.s+'</div></div>';
+  (c.tools?tools(c):'<dl><div><dt>The blocker</dt><dd>'+c.b+'</dd></div><div><dt>What I built</dt><dd>'+c.m+'</dd></div><div><dt>How I got it live</dt><dd>'+c.h+'</dd></div><div><dt>The result</dt><dd>'+c.r+'</dd></div></dl>'+
+  '<div class="slot">'+c.s+'</div>')+'</div>';
   $("#ci").scrollTop=0}
 
 function show(p){
