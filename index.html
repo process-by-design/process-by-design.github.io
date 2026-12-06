@@ -6,11 +6,11 @@
 <title>Jack Appleton: Progress by design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Six+Caps&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Playfair:opsz,wdth,wght@5..1200,87.5..112.5,300..900&display=swap" rel="stylesheet">
 <style>
 /* TONES: --bg0 is the page colour, --on0 the text colour. Inverted panels swap them. */
 :root{--bg0:#000;--on0:#fff;--grey:#bdbdbd;--sp:56px;--bar:60px;--w:calc(100vw - 224px);color-scheme:dark;
-  --disp:"Six Caps",Impact,"Arial Narrow",sans-serif;--body:"Hanken Grotesk",system-ui,-apple-system,Arial,sans-serif}
+  --disp:"Playfair Display",Georgia,"Times New Roman",serif;--body:"Hanken Grotesk",system-ui,-apple-system,Arial,sans-serif}
 :root[data-theme=white]{--bg0:#fff;--on0:#000;color-scheme:light}
 :root[data-theme=charcoal]{--bg0:#1c1c1c;--on0:#fff}
 *{box-sizing:border-box;margin:0}
@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* TOP BAR */
 .bar{height:var(--bar);flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line,rgba(128,128,128,.4));position:relative;z-index:5;background:var(--bg0)}
-.mark{font:400 26px/1 var(--disp);border:1.5px solid currentColor;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;padding-top:3px}
+.mark{font:500 17px/1 var(--disp);border:1.5px solid currentColor;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;padding-top:0}
 .bar nav,.bar .r{display:flex;gap:28px;align-items:center}
 .bar a.l{position:relative;padding:4px 0}
 .bar a.l.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:currentColor}
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .panel.active{flex:1 1 0}
 .panel.gone{flex:0 0 0;border:0;pointer-events:none}
 .spine{position:absolute;inset:0;width:100%;display:flex;align-items:flex-start;justify-content:center;padding-top:28px;transition:opacity .3s}
-.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 30px/1 var(--disp);letter-spacing:.04em;white-space:nowrap}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:400 20px/1 var(--disp);white-space:nowrap}
 .spine:hover{background:var(--on);color:var(--bg)}
 .panel.active .spine{opacity:0;pointer-events:none}
 .inner{position:absolute;left:0;top:0;height:100%;width:var(--w);overflow-y:auto;padding:5vh 4vw;opacity:0;transition:opacity .25s}
@@ -47,26 +47,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .inner::-webkit-scrollbar{width:6px}.inner::-webkit-scrollbar-thumb{background:rgba(128,128,128,.5)}
 
 /* HOME */
-.home{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;min-height:100%;align-items:end;padding-bottom:72px}
+.home{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;min-height:100%;align-items:end;padding-bottom:112px}
 .home>div:first-child{margin-bottom:var(--lift,10px)}
 .yr{font-style:italic;font-size:39px;line-height:1.1}
-.name{font:400 clamp(160px,44vh,480px)/.78 var(--disp);letter-spacing:.01em}
-.name b{font-weight:400;position:relative;z-index:2;display:block}
-.name i{font-style:normal;display:block;font-size:.52em;color:var(--grey);position:relative;z-index:1;margin-top:var(--gap,.3em)}
+.name{font:400 clamp(90px,min(26vh,15vw),260px)/.95 var(--disp);letter-spacing:-.01em}
+.name b{font-weight:700;position:relative;z-index:2;display:block}
+.name i{font-style:italic;font-weight:400;display:block;font-size:.52em;color:var(--grey);position:relative;z-index:1;margin-top:var(--gap,.3em)}
 .side{position:relative}
 .side p{max-width:44ch;margin-bottom:0}
-.side .cta{position:absolute;left:0;top:100%;margin-top:22px}
+.side .cta{position:absolute;left:0;top:100%;margin-top:6px}
+.side .sub{font:400 15px/1.15 var(--body);margin:0 0 14px;opacity:.85}
 .side .big{font:500 clamp(20px,2.4vw,30px)/1.2 var(--body);letter-spacing:-.01em}
 .pill{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;margin:0 8px 8px 0;transition:.2s}
 .pill:hover{background:var(--on);color:var(--bg)}
 
 /* WORK */
-h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
+h2.t{font:400 clamp(36px,6.5vh,72px)/1.1 var(--disp);margin-bottom:4vh}
 .rows{border-top:1px solid rgba(128,128,128,.5)}
-.row{display:grid;grid-template-columns:minmax(200px,.9fr) 1.1fr 60px;gap:24px;align-items:center;padding:2.4vh 0;border-bottom:1px solid rgba(128,128,128,.5);transition:padding .3s}
+.row{display:grid;grid-template-columns:minmax(200px,.9fr) 1.1fr;gap:24px;align-items:center;padding:2.4vh 0;border-bottom:1px solid rgba(128,128,128,.5);transition:padding .3s}
 .row:hover{padding-left:16px;background:var(--on);color:var(--bg)}
-.row .n{font:400 clamp(44px,8vh,84px)/.9 var(--disp)}
-.row .d small{display:block;opacity:.65;font-size:13px}
+.row .n{font:400 clamp(24px,3.8vh,40px)/1.15 var(--disp)}
+.row{gap:6px 24px;align-items:start}
+.row .n b{font-weight:700}
+.row .n .tn{font-family:"Playfair","Playfair Display",Georgia,serif;font-stretch:87.5%;font-variation-settings:"wdth" 87.5;font-weight:400;letter-spacing:-.01em}
+.row .d small{display:block;opacity:.65;font-size:13px;font-weight:200}
 .row .y{text-align:right;font-size:13px}
 .note{margin-top:4vh;font-size:13px}.note a{text-decoration:underline}
 
@@ -78,27 +82,38 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
 .slot{grid-column:1/-1;aspect-ratio:16/9;max-height:46vh;width:100%;border:1.5px dashed rgba(128,128,128,.7);display:grid;place-items:center;text-align:center;padding:20px;font-size:13px;opacity:.8}
 .next{display:inline-block;margin-top:24px;text-decoration:underline}
 .case>.next{grid-column:1/-1;justify-self:start;margin-top:0}
-.win{background:#f5efd0;color:#1c1c1c;padding:clamp(20px,2.4vw,34px);border-radius:6px;border:1px solid #e6dcab}
-.win h3{font:400 clamp(34px,4.6vh,48px)/1 var(--disp);margin-bottom:12px}
+.win{font-weight:200;background:#f5efd0;color:#1c1c1c;padding:clamp(20px,2.4vw,34px);border-radius:6px;border:1px solid #e6dcab}
+.win h3{font:500 clamp(22px,3vh,30px)/1.2 var(--disp);margin-bottom:12px}
 .win h4{font-weight:700;margin:14px 0 4px}
 .win p{max-width:52ch;margin-bottom:6px}
 .win ul{padding-left:18px}.win li{margin-bottom:6px}
 
 .tools{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:5vh 4vw}
 .tools article{border-top:1px solid rgba(128,128,128,.5);padding-top:14px}
-.tools h3{font:400 clamp(40px,6vh,64px)/1 var(--disp);margin-bottom:12px}
+.tools h3{font:400 clamp(26px,3.6vh,38px)/1.15 var(--disp);margin-bottom:12px}
 .tools h4{font-weight:700;margin:14px 0 2px}
 .tools p{margin-bottom:10px;max-width:62ch}
 .tools img,.tools video{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:10px;margin-bottom:12px;background:rgba(128,128,128,.15)}
+/* CASE PARTS */
+.cs .tg{margin:-2vh 0 5vh;opacity:.8;font-weight:200}
+.part{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:start;margin-bottom:7vh}
+.part .ph{font:400 clamp(26px,3.6vh,38px)/1.15 var(--disp);margin-bottom:14px}
+.grp{font:400 clamp(36px,6vh,64px)/1.1 var(--disp);margin:2vh 0 5vh;border-top:1px solid rgba(128,128,128,.5);padding-top:4vh}
+.blk{margin-bottom:18px}.blk h4{font-weight:700;margin-bottom:4px}
+.main p{max-width:62ch;margin-bottom:10px;font-weight:200}
+.main .sh{font-style:italic;font-weight:700;margin:16px 0 4px}
+.main img,.main video{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:10px;margin:0 0 12px;background:rgba(128,128,128,.15)}
+.win ul ul{margin-top:6px}
+@media(max-width:900px){.part{grid-template-columns:1fr}}
 /* INFO + CONTACT */
 .info{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
-.info h3,.contact h3{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin:0 0 4vh}
+.info h3,.contact h3{font:400 clamp(36px,6.5vh,72px)/1.1 var(--disp);margin:0 0 4vh}
 .info section{margin-bottom:26px}
 .info li{list-style:none;padding:3px 0;border-bottom:1px solid rgba(128,128,128,.4);max-width:56ch}
 .info p{max-width:58ch;margin-bottom:14px}
 .info>div:first-child p{font-size:13px}
 .info>div:first-child p:first-of-type{font-size:17px;margin-bottom:18px}
-.contact h2{font:400 clamp(90px,24vh,260px)/.8 var(--disp);margin-bottom:5vh}
+.contact h2{font:400 clamp(60px,min(14vh,8vw),150px)/1 var(--disp);margin-bottom:5vh}
 .contact a.m{font:500 clamp(18px,2.2vw,28px) var(--body);text-decoration:underline;display:block;margin-bottom:12px}
 .foot{margin-top:8vh;font-size:12px;opacity:.7}
 .tl{margin-top:34px}
@@ -117,7 +132,7 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
   .panel:not(.active){display:none}.panel.active{flex:1;overflow:auto}.spine{display:none}
   .inner{position:relative;width:auto;height:auto;opacity:1;padding:28px 18px}
   .home,.case,.info,.tools{grid-template-columns:1fr}.row{grid-template-columns:1fr}.row .y{text-align:left}
-  .name{font-size:42vw}
+  .name{font-size:24vw}
 }
 @media(prefers-reduced-motion:reduce){.panel,.inner,.spine{transition:none!important}}
 </style>
@@ -144,12 +159,12 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
     <div class="inner"><div class="home">
       <div>
         
-        <h1 class="name"><b>JACK</b><i>APPLETON</i></h1>
+        <h1 class="name"><b>Jack</b><i>Appleton</i></h1>
       </div>
       <div class="side">
         <p class="big">Digital Curator, Banking and Finance<br>Melbourne</p>
         
-        <div class="cta"><a class="pill" href="#work">See my work</a></div>
+        <div class="cta"><p class="sub">Creative bot design facilitates progress by design</p><a class="pill" href="#work">See my work</a></div>
       </div>
     </div></div>
   </section>
@@ -211,40 +226,83 @@ h2.t{font:400 clamp(64px,12vh,130px)/.85 var(--disp);margin-bottom:4vh}
 <script>
 /* EDIT: case studies. Four short lines each, first person. Add a real image/diagram in the slot when ready. */
 var CASES={
- faq:{t:"The Pilot",tag:"First chatbot, 2024",b:"One savings product page had complex bonus interest criteria, and it was sending a steady flow of enquiries to the contact centre.",m:"An FAQ web messenger on that page: my first venture into chatbots, covering message flows, bot flows, knowledge and analytics.",h:"I chose the page with the clearest pain, kept the pilot small, and learned the platform alongside specialist developers.",ben:"Customers can get clear answers about complex bonus interest criteria on the page itself, without needing to contact a banker.",out:["A small, working pilot on the page with the clearest, most measurable pain","It grew into triage bots, plus travel notification and transaction dispute tools","Knowledge now contains almost half of all interactions without a banker"],s:"Evidence slot: pilot screenshot or one strong number"},
- "open-messaging":{t:"Navigating Open Messaging",tag:"A blank-slate channel",b:"Every customer who reached the channel went straight to a banker, which produced countless blank interactions and wasted banker effort.",m:"Short triage conversations, plus quick replies that lock the keyboard, built from scratch because the channel had no such features.",h:"I partnered with the mobile app team behind the middleware, and together we resolved the technical issues and stabilised the channel.",ben:"Customers with genuine needs, such as hardship or complaints, reach the right support, which also reduces regulatory risk for the bank.",out:["Short triage conversations in place of a blank slate","Quick replies that lock the keyboard, so nothing is missed during triage","A stabilised channel, built with the mobile app team behind the middleware"],s:"Evidence slot: locked-keyboard quick reply mock-up"},
- governance:{t:"Embedding good governance",tag:"Risk and compliance",b:"In a regulated bank, every release has to prove it is safe, and each one risked starting from scratch.",m:"A documented trail: build documents, testing evidence, records of every risk and compliance conversation, and their own criteria.",h:"I built relationships with risk and compliance, applied their feedback, and made sure they knew the bot flows well enough to make informed calls.",ben:"Risk and compliance can trust the bot flows, so releases move faster instead of starting from scratch each time.",out:["Enough releases that each change now qualifies as a standard change","Simultaneous releases without starting again","Risk and compliance partners who know the flows well enough to make informed calls"],s:"Evidence slot: release milestones view"},
- "virtual-curator":{t:"The Virtual Curator",tag:"AI that does the grunt work",b:"Test cases, scripts and specs made up most of my time, and key knowledge sat with too few people.",m:"A dedicated AI agent built inside the business’s limited AI tools and grounded in internal documentation and risk criteria.",h:"Every decision that shapes a bot’s design still goes through me. The Virtual Curator advises and checks, and I implement.",ben:"Less time spent on grunt work, and less reliance on knowledge held by a few people, while every design decision stays with me.",out:["Writes test cases and amends bot scripts","Keeps specs from one conversation to the next","Flags conflicts with risk documentation","Advises and checks, while the decisions stay human"],s:"Evidence slot: flow diagram or demo clip"},
- bots:{t:"Bots and Virtual Banker tools",tag:"Four tools, each solving a specific problem",b:"Four bot and Virtual Banker tools, each built around a specific problem.",tools:[
-  {n:"Holding Interaction Tool",img:"Interaction%20Holding%20queue%20message.jpg",p:["This was the first bot flow that the Virtual Curator assisted with, helping to build a solution that better fit the requirements of the business than the initial solution.","Upon review of customer transcripts, it was identified that there were challenges in facilitating first point resolution, in part due to response rates by customers. The resulting interactions were promptly disconnected per then-current handling procedures, leaving the interaction unfinished, and the customer needing to re-navigate the bot.","#The original design","Prior to the Virtual Curator, I had created a solution that gave customers an opportunity to rejoin the queue. However, as we wanted to avoid customers becoming stuck in chat queues after-hours, the bot only held onto the interaction for ten minutes before itself disconnecting the interaction.","It mitigated the original problem, but didn’t resolve it.","#How my Virtual Curator helped","With the assistance of my Virtual Curator, I was able to apply time logic to the bot, providing customers with a two hour window to return to the chat during the majority of business hours - with customers being transferred in during the channel’s final hours being granted an extension until the following business day.","As the bot expanded with every deployment, a conversation’s continuity became increasingly important, as did ensuring the behaviours of the virtual agents worked to support the human ones."]},
-  {n:"Enhanced Emergency Messaging",vid:"Enhanced%20emergency%20messaging.MP4",p:["Not every team was ready to join the chat just yet, however, to make their transition as painless as possible, I set up Emergency Messaging that appears like any other arm of the bot - rather than an abrupt out of office message.","When the team is ready to take chats, all that’s left to do is to simply deactivate the associated Emergency Mode.","#Transferring key learnings","This update also took advantage of the key technical learnings from the Holding Interaction Tool.","In previous years, with the passing of Daylight Savings Time, the bot would require manual changes to its script, often leading to the occasional missed message.","Following a larger update of the channel’s bots end-to-end, which combined all three separate flows for each brand’s distinct persona - into a single flow, we also added a simple decision block that asked whether it was Daylight Savings, and routed to the correct messaging accordingly."]},
-  {n:"Travel Notification Tool",vid:"Travel%20Notification%20Tool.mov",p:["This was the very first bot that I built for the Digital Bank channel. Created upon the discovery that travel notifications accounted for the channel’s largest single enquiry, it’s both my most simple bot and one of my most effective.","In fact, its simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations."]},
-  {n:"Knowledge",vid:"Knowledge%20placeholder.MP4",note:"video not final",p:["Knowledge, provided by Agentic Agents is close enough to touch (and even demonstrate); however, in the interim, we’ve created deterministic articles that provide clear instructions on common enquiries identified by our data insights, without which, more than half of a single article’s audience could have instead joined a queue."]}
- ]}
+ pilot:{sp:"The Pilot",t:"The Pilot and Establishing Good Governance",tl:"Developing the foundations of bot design, and the governance that makes a bot safe to release.",tag:"FAQ chatbot and governance, 2024",parts:[
+  {h:"The Pilot",items:[
+   {l:"The challenges",p:["While the business had a chat channel, it lacked any form of bot triage. In order to ultimately start curating the channel, I had to learn the foundations of designing bots in Genesys, and engage the business towards a solution that met its requirements and regulatory obligations, and provided an improved experience for its customers."]},
+   {l:"What I built",p:["A simple FAQ web messenger embedded on a savings product page: my first venture into chatbots, spanning Genesys Architect message flows, bot flows, and Genesys Cloud knowledge and analytics."]},
+   {l:"My role in getting it live",p:["I chose the page with the clearest customer pain points and kept the pilot intentionally small. As I was new to the role, it was never a single effort: I engaged the appropriate risk and compliance advisors, and was guided by Genesys engineers while I learned the platform."]}],
+   panel:{ben:"Customers received clear, immediate answers to the product’s complex bonus interest criteria on the page itself, and the contact centre demonstrated that it could design and run a bot with confidence, reducing its dependency on external business units and third-party vendors.",out:["A small, working pilot on the page with the clearest, most measurable customer pain points","Formed the foundational knowledge of future triage bots, and Virtual Banker Tools that supported a customer’s travel notification and transaction dispute enquiries"]}}
+ ]},
+ "open-messaging":{sp:"Open Messaging",t:"Navigating Open Messaging and Embedding Good Governance",tl:"A blank-slate channel reshaped with purposeful triage, and governance that lets releases move quickly and safely.",tag:"Open messaging and governance",parts:[
+  {h:"Navigating open messaging",items:[
+   {l:"The challenges",p:["Open messaging arrived as a blank slate, lacking common features such as quick replies. Its routing was equally rudimentary: notices and disclaimers were delivered through data tables, and every interaction was routed to a banker, even when a customer had done nothing more than open the chat in the mobile app. A significant technical issue, “error on delivery”, compounded these limitations by preventing approximately 20% of a bot’s responses from reaching a customer."]},
+   {l:"What I built",p:["I designed a triage experience that established each customer’s basic enquiry and prevented blank interactions from reaching bankers. I built appropriate controls into the bot to accommodate “error on delivery” while the issue persisted. I also supported the development of quick replies, alongside the mobile app team, that met the business’ regulatory obligations."]},
+   {l:"My role in getting it live",p:["I partnered closely with the mobile app team behind the channel’s middleware to stabilise the channel and support the development of the quick replies. The bot’s insights made the scale of “error on delivery” visible, that data of which helped drive the prioritisation of other business units, which ultimately led to the issue being resolved."]}],
+   panel:{ben:"Every customer is triaged at the point of entry, so blank interactions are kept from bankers and genuine needs, such as hardship or complaints, reach the right support. With “error on delivery” resolved, bot responses reach customers reliably.",out:["A triage experience that establishes each customer’s basic enquiry and keeps blank interactions away from bankers",{t:"Quick replies, developed alongside the mobile app team, that met the business’ needs by:",sub:["Mitigating regulatory risk by minimising verbatim responses that could contain a request the business is obligated to act upon, and routing customers to the appropriate support instead","The bot’s design kept the channel running amidst significant technical issues by promptly escalating enquiries to a live banker whenever a customer provided a written response to an intended quick reply menu that would have otherwise disabled the keyboard"]},"Bot insights that helped drive cross-business prioritisation, leading to the resolution of “error on delivery”"]}},
+  {h:"Embedding good governance",items:[
+   {l:"The challenges",p:["Establishing governance for a single pilot was not enough. In a highly regulated financial institute, every change must demonstrate that it is safe, and could accommodate for both the current and future slate of the channel."]},
+   {l:"What I built",p:["I maintained a documented, repeatable evidence trail for every bot release by creating depositories accessible by other business units: build documentation, testing evidence, and a record of every risk and compliance conversation, so that each release carried its own proof of due diligence."]},
+   {l:"My role in getting it live",p:["I built genuine working relationships with risk and compliance, applied their feedback consistently, and ensured they understood the bot flows well enough to make informed decisions. Where potential vulnerabilities emerged, I educated the business promptly.","That same discipline has informed my contribution to the business’ developing AI governance practices."]}],
+   panel:{ben:"Good governance made change both safer and faster. Risk and compliance trust the bot flows, so the contact centre can deliver releases with greater independence, without beginning again each time.",out:["Enough releases, each supported by its own evidence trail, that changes now qualify as standard changes","Simultaneous releases, without needing to rehash documentation","Risk and compliance partners who understand the flows well enough to make informed decisions and provide appropriate guidance","Potential vulnerabilities raised promptly with the business"]}}
+ ]},
+ "virtual-curator":{sp:"Virtual Curator",t:"The Virtual Curator",tl:"An AI assistant that carries the grunt work, while keeping the human in the loop",tag:"AI that carries the repetitive work",tool:1,parts:[
+  {items:[
+   {l:"The challenges",p:["Test cases, scripts and technical specification documents consumed most of my time, and critical knowledge sat with too few people."]},
+   {l:"What I built",p:["A dedicated AI agent, built within the business’ limited AI tools and grounded in internal documentation and risk criteria."]},
+   {l:"How I got it live",p:["Every decision that shapes a bot’s design remains with me. The Virtual Curator advises, tests and checks; I implement."]}],
+   panel:{ben:"Less time spent on repetitive documentation, and reduced reliance on knowledge held by a few people, while every design decision remains with me.",out:["Drafts test cases and amends bot scripts","Maintains specifications from one conversation to the next","Flags conflicts with risk documentation","Advises and checks, while decisions remain human"]}}
+ ]},
+ "holding-interaction":{sp:"Holding Interaction Tool",t:"Holding Interaction Tool",rt:"Virtual Banker Tools: Holding Interaction Tool",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
+   {img:"Interaction%20Holding%20queue%20message.jpg",alt:"Interaction Holding queue message"},
+   {p:["This was the first bot flow that the Virtual Curator assisted with, helping to build a solution that better fit the requirements of the business than the initial solution, and ultimately created a more coherent chat experience for the business’ customers.","Upon review of customer transcripts, it was identified that there were challenges in facilitating first point resolution, in part due to response rates by customers. The resulting interactions were promptly disconnected per then-current handling procedures, often leaving the interaction unfinished, and the customer needing to re-navigate the bot or seek support in other channels."]},
+   {sh:"The original design"},
+   {p:["Prior to the Virtual Curator, I had designed a bot flow that enabled bankers to transfer customers to a ‘Holding Interaction Tool’ when they hadn’t heard back from a customer.","The Holding Interaction Tool gave customers the opportunity to rejoin the queue; however, due to my then-limited technical knowledge, customers only had ten minutes to do so before the tool would end the interaction itself.","It mitigated the original problem, but didn’t resolve it, resulting in customers continuing to re-navigate the bot to get back to the support they needed."]},
+   {sh:"How my Virtual Curator helped"},
+   {p:["With the assistance of my Virtual Curator, I was able to apply time logic to the bot, providing customers with a two hour window to return to the chat during the majority of business hours - with customers being transferred in during the channel’s final hours being granted an extension until the following business day.","As the bot expanded with every deployment, a conversation’s continuity became increasingly important, as did ensuring the behaviours of the virtual agents worked to support the human ones."]}],
+   panel:{out:["Customers can return to their conversations, and now have more time to do so, following an update assisted by the Virtual Curator","Bot insights identified that only one third of customers were returning to their queue, which informed the prioritisation of the update."]}}]},
+ "emergency-messaging":{sp:"Enhanced Emergency Messaging",t:"Enhanced Emergency Messaging",rt:"Virtual Banker Tools: Enhanced Emergency Messaging",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
+   {vid:"Enhanced%20emergency%20messaging.MP4"},
+   {p:["Not every team was ready to join the chat just yet, however, to make their transition as painless as possible, I set up Emergency Messaging that appears like any other arm of the bot - rather than an abrupt out of office message.","When the team is ready to take chats, all that’s left to do is to simply deactivate the associated Emergency Mode."]},
+   {sh:"Transferring key learnings"},
+   {p:["This update also took advantage of the key technical learnings from the Holding Interaction Tool.","In previous years, with the passing of Daylight Savings Time, the bot would require manual changes to its script, often leading to the occasional missed message.","Following a larger update of the channel’s bots end-to-end, which combined all three separate flows for each brand’s distinct persona - into a single flow, we also added a simple decision block that asked whether it was Daylight Savings, and routed to the correct messaging accordingly."]}],
+   panel:{out:["An enhanced experience over data table out of office messages, giving customers the option to continue navigating the bot for support","Common enquiries redirected to other business units where required, reducing unnecessary transfers and handoffs when customers are receiving support","Bot design ensured interactions disconnected within the message flow, rather than the bot flow or the inqueue flow, to meet reporting requirements and provide clearer insights around impacted customers"]}}]},
+ "travel-notification":{sp:"Travel Notification Tool",t:"Travel Notification Tool",rt:"Virtual Banker Tools: Travel Notification Tool",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
+   {vid:"Travel%20Notification%20Tool.mov"},
+   {p:["This was the very first bot that I built for the Digital Bank channel. Created upon the discovery that travel notifications accounted for the channel’s largest single enquiry, it’s both my most simple bot and one of my most effective.","In fact, its simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations."]}],
+   panel:{out:["Significantly reduced banker effort, turning a conversation into a task","Became the pattern for future Virtual Banker tools, such as the disputes tool, creating a path to reduce banker effort whilst preparing for future CRM integrations"]}}]},
+ "knowledge":{sp:"Knowledge",t:"Knowledge",rt:"Virtual Banker Tools: Knowledge",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
+   {vid:"Knowledge%20placeholder.MP4"},{note:"video not final"},
+   {p:["Knowledge, provided by Agentic Agents is close enough to touch (and even demonstrate); however, in the interim, we’ve created deterministic articles that provide clear instructions on common enquiries identified by our data insights, without which, more than half of a single article’s audience could have instead joined a queue."]}],
+   panel:{out:["Articles currently contain more than half of a single article’s audience, who could otherwise have joined a queue","The journey and insights have helped to form the developing AI strategy"]}}]}
 };
 var KEYS=Object.keys(CASES),ORDER=["home","work","case","info","contact"],caseKey=null;
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
 
 $("#rows").innerHTML=KEYS.map(function(k){var c=CASES[k];
-  return '<a class="row" href="#'+k+'"><span class="n">'+c.t+'</span><span class="d">'+c.b.split(".")[0]+'.<small>'+c.tag+'</small></span><span class="y">Open</span></a>'}).join("");
+  return '<a class="row" href="#'+k+'"><span class="n">'+nm(c.rt||c.t)+'</span>'+(c.tl?'<span class="d">'+c.tl+'<small>'+c.tag+'</small></span>':'')+'</a>'}).join("");
 
-function dl(c){return '<dl><div><dt>The blocker</dt><dd>'+c.b+'</dd></div><div><dt>What I built</dt><dd>'+c.m+'</dd></div><div><dt>How I got it live</dt><dd>'+c.h+'</dd></div></dl>'}
-function panel(c){var body=c.out?'<h4>Benefit</h4><p>'+c.ben+'</p><h4>Outcomes</h4><ul>'+c.out.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<h4>Outcome</h4><p>'+c.r+'</p>';
-  return '<aside class="win"><h3>Benefit and outcomes</h3>'+body+'</aside>'}
-function tools(c){return '<div class="tools">'+c.tools.map(function(t){
-  var m=t.img?'<img src="'+t.img+'" alt="'+t.n+'">':t.vid?'<video src="'+t.vid+'" controls playsinline preload="metadata"></video>':'';
-  return '<article><h3>'+t.n+'</h3>'+m+t.p.map(function(x){return x.charAt(0)==='#'?'<h4>'+x.slice(1)+'</h4>':'<p>'+x+'</p>'}).join('')+(t.note?'<p><em>'+t.note+'</em></p>':'')+'</article>'}).join('')+'</div>'}
+function nm(t){var q=t.split(": ");return q.length>1?'<b>'+q[0]+':</b> <span class="tn">'+q[1]+'</span>':t}
+function P(x){return '<p>'+x+'</p>'}
+function li(x){return typeof x==='string'?'<li>'+x+'</li>':'<li>'+x.t+'<ul>'+x.sub.map(li).join('')+'</ul></li>'}
+function blk(i){
+  if(i.l)return '<div class="blk"><h4>'+i.l+'</h4>'+i.p.map(P).join('')+'</div>';
+  if(i.sh)return '<h4 class="sh">'+i.sh+'</h4>';
+  if(i.img)return '<img src="'+i.img+'" alt="'+(i.alt||'')+'">';
+  if(i.vid)return '<video src="'+i.vid+'" controls playsinline preload="metadata"></video>';
+  if(i.note)return '<p><em>'+i.note+'</em></p>';
+  return i.p.map(P).join('')}
+function panel(p){return p?'<aside class="win"><h3>Benefit and outcomes</h3>'+(p.ben?'<h4>Benefit</h4><p>'+p.ben+'</p>':'')+(p.out?(p.ben?'<h4>Outcomes</h4>':'')+'<ul>'+p.out.map(li).join('')+'</ul>':'')+'</aside>':''}
+function part(x){
+  if(x.grp)return '<h3 class="grp">'+x.grp+'</h3>';
+  return '<div class="part"><div class="main">'+(x.h?'<h3 class="ph">'+x.h+'</h3>':'')+x.items.map(blk).join('')+'</div>'+panel(x.panel)+'</div>'}
 function renderCase(k){var c=CASES[k],n=KEYS[(KEYS.indexOf(k)+1)%KEYS.length];
-  $("#cs").textContent=c.t;
-  $("#ci").innerHTML='<div class="case"><div class="main"><h2 class="t">'+c.t+'</h2><p>'+c.tag+'</p>'+(c.tools?'':dl(c))+'</div>'+(c.tools?'':panel(c))+
-  (c.tools?tools(c):''+
-  '<div class="slot">'+c.s+'</div>')+'<a class="next" href="#'+n+'">Next: '+CASES[n].t+'</a></div>';
+  $("#cs").textContent=c.sp;
+  $("#ci").innerHTML='<div class="cs"><h2 class="t">'+c.t+'</h2><p class="tg">'+c.tag+'</p>'+c.parts.map(part).join('')+'<a class="next" href="#'+n+'">Next: '+CASES[n].t+'</a></div>';
   $("#ci").scrollTop=0}
 
 function show(p){
-  var panels=$$(".panel"),open=panels.filter(function(e){return !e.classList.contains("gone")||e.dataset.p=== "case"&&caseKey}).length;
   $$(".panel").forEach(function(e){
-    var g=e.dataset.p==="case"&&!caseKey;e.classList.toggle("gone",g);
+    var g=e.dataset.p=== "case"&&!caseKey;e.classList.toggle("gone",g);
     e.classList.toggle("active",e.dataset.p===p);
     var i=$(".inner",e);if(e.dataset.p===p)i.removeAttribute("inert");else i.setAttribute("inert","")});
   var n=ORDER.filter(function(x){return x!=="case"||caseKey}).length;
@@ -259,7 +317,7 @@ function route(){
   else if(ORDER.indexOf(h)<0||h=== "case") {p="home"}
   show(p)}
 window.addEventListener("hashchange",route);
-window.addEventListener("resize",function(){route()});
+window.addEventListener("resize",route);
 
 $$('[data-go]').forEach(function(b){b.addEventListener("click",function(){
   var g=b.dataset.go;location.hash=g=== "case"?(caseKey||"work"):g})});
