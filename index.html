@@ -101,6 +101,9 @@ h2.t{font:400 clamp(36px,6.5vh,72px)/1.1 var(--disp);margin-bottom:4vh}
 .grp{font:400 clamp(36px,6vh,64px)/1.1 var(--disp);margin:2vh 0 5vh;border-top:1px solid rgba(128,128,128,.5);padding-top:4vh}
 .blk{margin-bottom:18px}.blk h4{font-weight:700;margin-bottom:4px}
 .main p{max-width:62ch;margin-bottom:10px;font-weight:200}
+.main ul{padding-left:18px;margin-bottom:12px;max-width:62ch;font-weight:200}
+.main li{margin-bottom:6px}
+.main li b,.win li b{font-weight:700}
 .main .sh{font-style:italic;font-weight:700;margin:16px 0 4px}
 .main img,.main video{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:10px;margin:0 0 12px;background:rgba(128,128,128,.15)}
 .win ul ul{margin-top:6px}
@@ -162,9 +165,9 @@ h2.t{font:400 clamp(36px,6.5vh,72px)/1.1 var(--disp);margin-bottom:4vh}
         <h1 class="name"><b>Jack</b><i>Appleton</i></h1>
       </div>
       <div class="side">
-        <p class="big">Digital Curator, Banking and Finance<br>Melbourne</p>
+        <p class="big">Digital Curator, Banking and Finance<span class="loc">Melbourne</span></p>
         
-        <div class="cta"><p class="sub">Creative bot design facilitates progress by design</p><a class="pill" href="#work">See my work</a></div>
+        <div class="cta"><p class="sub">Creative bot curation facilitates progress by design</p><a class="pill" href="#work">See my work</a></div>
       </div>
     </div></div>
   </section>
@@ -191,8 +194,6 @@ h2.t{font:400 clamp(36px,6.5vh,72px)/1.1 var(--disp);margin-bottom:4vh}
         <p>I’m a Digital Curator for an Australian multi-brand financial institute, where I’ve been instrumental in building the bank’s bot channel from the ground up. I design the bots and customer experiences that help people reach the right support, whilst preparing the business for future technical horizons.</p>
         <p>The role of Digital Curator was created as a means to reduce dependency on external business units and third-party vendors prioritising contact centre agendas by bringing bot design and execution ‘in-house’. I also brought to the role an extensive knowledge of customers, gained by leading teams in competitive face-to-face sales environments, in addition to contact centre process, developed through support functions and a tenure in training facilitation.</p>
         <p>By studying customer insights gathered from sources ranging from Genesys App Foundry partners to enhanced bot flow reporting and performance data, I was able to deliver a channel that used a combination of quick reply routing and knowledge to resolve more than half of all business hour interactions without requiring additional banker support. I created ‘Virtual Banker Tools’ which greatly reduced banker effort and expanded the capability of the channel by reducing a live conversation to a simple task. I have also played a key role in preparing the business for future AI capability by leading the development of customer-facing Agentic Virtual Agents and contributing to the formation of the business’ AI governance practices.</p>
-        
-        
       </div>
       <div>
         
@@ -252,6 +253,15 @@ var CASES={
    {l:"How I got it live",p:["Every decision that shapes a bot’s design remains with me. The Virtual Curator advises, tests and checks; I implement."]}],
    panel:{ben:"Less time spent on repetitive documentation, and reduced reliance on knowledge held by a few people, while every design decision remains with me.",out:["Drafts test cases and amends bot scripts","Maintains specifications from one conversation to the next","Flags conflicts with risk documentation","Advises and checks, while decisions remain human"]}}
  ]},
+ "knowledge":{sp:"Knowledge",t:"Bot Knowledge",rt:"Containing interactions using Bot Knowledge",tag:"Building on success while enabling future capability",tool:1,parts:[{items:[
+   {vid:"Knowledge%20placeholder.MP4"},{note:"video not final"},
+   {sh:"Foundations and challenges"},
+   {p:["Since implementing deterministic bot knowledge which provides clear instructions on common enquiries identified by data insights, the business has seen significant bot containment across its authenticated chat channel, with articles contributing approximately 40% of the overall 65% containment rate during business hours.","These results reflect the value of the channel’s wider orchestration and ongoing curation. The evidence it has provided has given structure and confidence to the current development of the business’ Agentic Virtual Agent servicing strategy.","My focus has been on evolving how knowledge is structured, retrieved and delivered, to support more flexible and scalable self-service experiences."]},
+   {sh:"Preparing knowledge for the next generation"},
+   {p:["I’ve been exploring how agentic AI can build on the existing knowledge capability to deliver more flexible, conversational self-service experiences. This has involved:"]},
+   {ul:["<b>Developing an agentic AI demonstration:</b> Built and tested a Genesys Agentic Virtual Agent using knowledge extracted from the business’ public website, to explore how customers can access information through natural conversations","<b>Testing knowledge retrieval:</b> Evaluated how effectively the agent retrieves approved information, responds to different customer questions and handles conversational follow-ups","<b>Identifying and applying learnings:</b> Used testing insights to refine knowledge article structure, improve retrieval accuracy and address gaps in content and agent instructions","<b>Establishing a foundation for future development:</b> Demonstrated the potential of agentic knowledge retrieval and identified the requirements for progressing towards an integrated customer experience"]},
+   {p:["This work has moved beyond exploring the concept of agentic AI to demonstrating its capabilities, applying practical learnings and establishing a clearer pathway for future development."]}],
+   panel:{ben:"I’m building on the success of the existing bot knowledge capability and exploring how agentic AI can further improve customer experience, increase self-service and reduce operational effort. By making approved knowledge more accessible through natural conversations, there is an opportunity to extend the value of the existing investment, while establishing a more flexible and scalable foundation for future digital experiences.",ol:"Current outcomes",out:["<b>Bot containment:</b> Articles contribute approximately 40% of the 65% business-hours containment rate in the authenticated chat channel","The journey and insights have helped to form the developing AI strategy","A Genesys Agentic Virtual Agent, built and tested on knowledge from the business’ public website, demonstrating how customers can access information through natural conversations.","Testing insights are continuously applied to refine article structure, improve retrieval accuracy and address gaps in content and agent instructions.","Evidence from the channel’s orchestration and ongoing curation that has given structure and confidence to the Agentic Virtual Agent servicing strategy."]}}]},
  "holding-interaction":{sp:"Holding Interaction Tool",t:"Holding Interaction Tool",rt:"Virtual Banker Tools: Holding Interaction Tool",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
    {img:"Interaction%20Holding%20queue%20message.jpg",alt:"Interaction Holding queue message"},
    {p:["This was the first bot flow that the Virtual Curator assisted with, helping to build a solution that better fit the requirements of the business than the initial solution, and ultimately created a more coherent chat experience for the business’ customers.","Upon review of customer transcripts, it was identified that there were challenges in facilitating first point resolution, in part due to response rates by customers. The resulting interactions were promptly disconnected per then-current handling procedures, often leaving the interaction unfinished, and the customer needing to re-navigate the bot or seek support in other channels."]},
@@ -269,11 +279,7 @@ var CASES={
  "travel-notification":{sp:"Travel Notification Tool",t:"Travel Notification Tool",rt:"Virtual Banker Tools: Travel Notification Tool",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
    {vid:"Travel%20Notification%20Tool.mov"},
    {p:["This was the very first bot that I built for the Digital Bank channel. Created upon the discovery that travel notifications accounted for the channel’s largest single enquiry, it’s both my most simple bot and one of my most effective.","In fact, its simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations."]}],
-   panel:{out:["Significantly reduced banker effort, turning a conversation into a task","Became the pattern for future Virtual Banker tools, such as the disputes tool, creating a path to reduce banker effort whilst preparing for future CRM integrations"]}}]},
- "knowledge":{sp:"Knowledge",t:"Knowledge",rt:"Virtual Banker Tools: Knowledge",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
-   {vid:"Knowledge%20placeholder.MP4"},{note:"video not final"},
-   {p:["Knowledge, provided by Agentic Agents is close enough to touch (and even demonstrate); however, in the interim, we’ve created deterministic articles that provide clear instructions on common enquiries identified by our data insights, without which, more than half of a single article’s audience could have instead joined a queue."]}],
-   panel:{out:["Articles currently contain more than half of a single article’s audience, who could otherwise have joined a queue","The journey and insights have helped to form the developing AI strategy"]}}]}
+   panel:{out:["Significantly reduced banker effort, turning a conversation into a task","Became the pattern for future Virtual Banker tools, such as the disputes tool, creating a path to reduce banker effort whilst preparing for future CRM integrations"]}}]
 };
 var KEYS=Object.keys(CASES),ORDER=["home","work","case","info","contact"],caseKey=null;
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
@@ -281,7 +287,7 @@ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[
 $("#rows").innerHTML=KEYS.map(function(k){var c=CASES[k];
   return '<a class="row" href="#'+k+'"><span class="n">'+nm(c.rt||c.t)+'</span>'+(c.tl?'<span class="d">'+c.tl+'<small>'+c.tag+'</small></span>':'')+'</a>'}).join("");
 
-function nm(t){var q=t.split(": ");return q.length>1?'<b>'+q[0]+':</b> <span class="tn">'+q[1]+'</span>':t}
+function nm(t){var q=t.split(": ");return q.length>1?' <b>'+q[0]+':</b> <span class="tn">'+q[1]+'</span>':t}
 function P(x){return '<p>'+x+'</p>'}
 function li(x){return typeof x==='string'?'<li>'+x+'</li>':'<li>'+x.t+'<ul>'+x.sub.map(li).join('')+'</ul></li>'}
 function blk(i){
@@ -290,8 +296,9 @@ function blk(i){
   if(i.img)return '<img src="'+i.img+'" alt="'+(i.alt||'')+'">';
   if(i.vid)return '<video src="'+i.vid+'" controls playsinline preload="metadata"></video>';
   if(i.note)return '<p><em>'+i.note+'</em></p>';
+  if(i.ul)return '<ul>'+i.ul.map(li).join('')+'</ul>';
   return i.p.map(P).join('')}
-function panel(p){return p?'<aside class="win"><h3>Benefit and outcomes</h3>'+(p.ben?'<h4>Benefit</h4><p>'+p.ben+'</p>':'')+(p.out?(p.ben?'<h4>Outcomes</h4>':'')+'<ul>'+p.out.map(li).join('')+'</ul>':'')+'</aside>':''}
+function panel(p){return p?'<aside class="win"><h3>Benefit and outcomes</h3>'+(p.ben?'<h4>Benefit</h4><p>'+p.ben+'</p>':'')+(p.out?(p.ben?'<h4>'+(p.ol||'Outcomes')+'</h4>':'')+'<ul>'+p.out.map(li).join('')+'</ul>':'')+'</aside>':''}
 function part(x){
   if(x.grp)return '<h3 class="grp">'+x.grp+'</h3>';
   return '<div class="part"><div class="main">'+(x.h?'<h3 class="ph">'+x.h+'</h3>':'')+x.items.map(blk).join('')+'</div>'+panel(x.panel)+'</div>'}
@@ -302,7 +309,7 @@ function renderCase(k){var c=CASES[k],n=KEYS[(KEYS.indexOf(k)+1)%KEYS.length];
 
 function show(p){
   $$(".panel").forEach(function(e){
-    var g=e.dataset.p=== "case"&&!caseKey;e.classList.toggle("gone",g);
+    var g=e.dataset.p==="case"&&!caseKey;e.classList.toggle("gone",g);
     e.classList.toggle("active",e.dataset.p===p);
     var i=$(".inner",e);if(e.dataset.p===p)i.removeAttribute("inert");else i.setAttribute("inert","")});
   var n=ORDER.filter(function(x){return x!=="case"||caseKey}).length;
