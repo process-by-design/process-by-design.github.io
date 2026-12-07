@@ -57,6 +57,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .side p{max-width:44ch;margin-bottom:0}
 .side .cta{position:absolute;left:0;top:100%;margin-top:6px}
 .side .sub{font:400 15px/1.15 var(--body);margin:0 0 14px;opacity:.85}
+.side .loc{display:block;font:400 15px/1.5 var(--body);opacity:.85;margin-top:4px;letter-spacing:0}
 .side .big{font:500 clamp(20px,2.4vw,30px)/1.2 var(--body);letter-spacing:-.01em}
 .pill{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;margin:0 8px 8px 0;transition:.2s}
 .pill:hover{background:var(--on);color:var(--bg)}
@@ -194,6 +195,8 @@ h2.t{font:400 clamp(36px,6.5vh,72px)/1.1 var(--disp);margin-bottom:4vh}
         <p>I’m a Digital Curator for an Australian multi-brand financial institute, where I’ve been instrumental in building the bank’s bot channel from the ground up. I design the bots and customer experiences that help people reach the right support, whilst preparing the business for future technical horizons.</p>
         <p>The role of Digital Curator was created as a means to reduce dependency on external business units and third-party vendors prioritising contact centre agendas by bringing bot design and execution ‘in-house’. I also brought to the role an extensive knowledge of customers, gained by leading teams in competitive face-to-face sales environments, in addition to contact centre process, developed through support functions and a tenure in training facilitation.</p>
         <p>By studying customer insights gathered from sources ranging from Genesys App Foundry partners to enhanced bot flow reporting and performance data, I was able to deliver a channel that used a combination of quick reply routing and knowledge to resolve more than half of all business hour interactions without requiring additional banker support. I created ‘Virtual Banker Tools’ which greatly reduced banker effort and expanded the capability of the channel by reducing a live conversation to a simple task. I have also played a key role in preparing the business for future AI capability by leading the development of customer-facing Agentic Virtual Agents and contributing to the formation of the business’ AI governance practices.</p>
+        
+        
       </div>
       <div>
         
@@ -279,7 +282,7 @@ var CASES={
  "travel-notification":{sp:"Travel Notification Tool",t:"Travel Notification Tool",rt:"Virtual Banker Tools: Travel Notification Tool",tag:"Virtual Banker Tools",tool:1,parts:[{items:[
    {vid:"Travel%20Notification%20Tool.mov"},
    {p:["This was the very first bot that I built for the Digital Bank channel. Created upon the discovery that travel notifications accounted for the channel’s largest single enquiry, it’s both my most simple bot and one of my most effective.","In fact, its simplicity resulted in it often being referenced when engaging wider stakeholders around the benefits of Agentic Virtual Agents and cross-platform integrations."]}],
-   panel:{out:["Significantly reduced banker effort, turning a conversation into a task","Became the pattern for future Virtual Banker tools, such as the disputes tool, creating a path to reduce banker effort whilst preparing for future CRM integrations"]}}]
+   panel:{out:["Significantly reduced banker effort, turning a conversation into a task","Became the pattern for future Virtual Banker tools, such as the disputes tool, creating a path to reduce banker effort whilst preparing for future CRM integrations"]}}]}
 };
 var KEYS=Object.keys(CASES),ORDER=["home","work","case","info","contact"],caseKey=null;
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
@@ -309,7 +312,7 @@ function renderCase(k){var c=CASES[k],n=KEYS[(KEYS.indexOf(k)+1)%KEYS.length];
 
 function show(p){
   $$(".panel").forEach(function(e){
-    var g=e.dataset.p==="case"&&!caseKey;e.classList.toggle("gone",g);
+    var g=e.dataset.p=== "case"&&!caseKey;e.classList.toggle("gone",g);
     e.classList.toggle("active",e.dataset.p===p);
     var i=$(".inner",e);if(e.dataset.p===p)i.removeAttribute("inert");else i.setAttribute("inert","")});
   var n=ORDER.filter(function(x){return x!=="case"||caseKey}).length;
